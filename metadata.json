@@ -1,0 +1,10 @@
+{
+  "name": "Master Study AI",
+  "description": "AI-powered study assistant for students with doubt-solving, quizzes, active recall flashcards, revision notes, and study streak achievements.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

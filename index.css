@@ -1,0 +1,206 @@
+/* Custom Scrollbar for study content and chat */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.4);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+/* Markdown formatting in AI responses */
+.markdown-content p {
+  margin-bottom: 0.85rem;
+  line-height: 1.65;
+}
+
+.markdown-content p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-content h1, 
+.markdown-content h2, 
+.markdown-content h3 {
+  font-weight: 700;
+  margin-top: 1.2rem;
+  margin-bottom: 0.6rem;
+  color: inherit;
+}
+
+.markdown-content h1 { font-size: 1.35rem; }
+.markdown-content h2 { font-size: 1.2rem; }
+.markdown-content h3 { font-size: 1.05rem; }
+
+.markdown-content ul, 
+.markdown-content ol {
+  margin-left: 1.4rem;
+  margin-bottom: 0.85rem;
+}
+
+.markdown-content ul { list-style-type: disc; }
+.markdown-content ol { list-style-type: decimal; }
+
+.markdown-content li {
+  margin-bottom: 0.35rem;
+  line-height: 1.55;
+}
+
+.markdown-content blockquote {
+  border-left: 3px solid #3b82f6;
+  padding-left: 1rem;
+  font-style: italic;
+  margin: 0.85rem 0;
+  opacity: 0.9;
+}
+
+.markdown-content code:not(pre code) {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88em;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.35rem;
+  background-color: rgba(148, 163, 184, 0.2);
+  color: #2563eb;
+}
+
+.dark .markdown-content code:not(pre code) {
+  background-color: rgba(30, 41, 59, 0.8);
+  color: #93c5fd;
+}
+
+.markdown-content pre {
+  margin: 0.85rem 0;
+  padding: 0.85rem;
+  border-radius: 0.65rem;
+  background: #0f172a;
+  color: #f8fafc;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.88rem;
+}
+
+/* Animations */
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.02); }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2.5s infinite ease-in-out;
+}
+
+/* ========================================================================= */
+/* PRINT-FRIENDLY STYLESHEET FOR PHYSICAL PRINTING & PDF EXPORT */
+/* ========================================================================= */
+@media print {
+  /* Page Geometry */
+  @page {
+    margin: 12mm 15mm 15mm 15mm;
+    size: auto;
+  }
+
+  /* Reset body canvas */
+  html, body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Hide all app chrome, navigation bars, sidebars, buttons, toolbars, modal backgrounds, and interactive widgets */
+  nav, 
+  aside, 
+  header.no-print,
+  button, 
+  .no-print, 
+  .print-hidden,
+  [data-no-print="true"],
+  .fixed.inset-0:not(.print\\:overflow-visible),
+  .backdrop-blur-sm,
+  .backdrop-blur-md,
+  ::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  /* Unset backdrop and fixed modal positioning during printing so content flows naturally across paper pages */
+  .fixed.inset-0 {
+    position: static !important;
+    background: transparent !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Make the print sheet clean white with no screen shadows or screen borders */
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Prevent page breaks from awkwardly splitting tables, formulas, definitions, and questions */
+  .break-inside-avoid,
+  .print-avoid-break,
+  table,
+  tr,
+  pre,
+  blockquote,
+  .p-4,
+  .p-3\.5,
+  .rounded-xl,
+  .rounded-2xl {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Ensure maximum color contrast and crisp ink printing */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Ensure headings retain clean page break hints */
+  h1, h2, h3, h4 {
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    color: #000000 !important;
+  }
+
+  /* Markdown content inside print view */
+  .markdown-content p {
+    margin-bottom: 0.45rem !important;
+    line-height: 1.45 !important;
+  }
+
+  .markdown-content code:not(pre code) {
+    background-color: transparent !important;
+    border: 1px solid #94a3b8 !important;
+    color: #000000 !important;
+    font-size: 0.9em !important;
+  }
+}
